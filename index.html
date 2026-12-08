@@ -29,6 +29,13 @@ svg.print{display:block;overflow:visible}
 .cross{opacity:0;animation:fadein .8s ease forwards;animation-delay:var(--cd,1.2s)}
 @keyframes fadein{to{opacity:1}}
 .noanim .ridge{animation:none;stroke-dashoffset:0}.noanim .cross{animation:none;opacity:1}
+/* موجة نور بتنزل على البصمة + ميل 3D هادي */
+.print .wave{opacity:0;animation:fadein 1s ease 2.3s forwards}
+.noanim .print .wave{animation:none;opacity:1}
+.it-print .in{perspective:calc(var(--u)*80)}
+.it-print .in svg{transform-origin:50% 55%;animation:tilt 7s ease-in-out 2.4s infinite alternate}
+.noanim .it-print .in svg{animation:none}
+@keyframes tilt{from{transform:rotateX(7deg) rotateY(-6deg)}to{transform:rotateX(-5deg) rotateY(6deg)}}
 
 /* welcome */
 .logo{width:170px;filter:drop-shadow(0 0 22px rgba(92,225,200,.45));animation:pulse 4s ease-in-out infinite}
@@ -141,7 +148,7 @@ summary.ptitle{cursor:pointer}
 #qrFull h3{margin:0;font-size:min(8vmin,56px);font-weight:800;background:linear-gradient(120deg,var(--mint),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 #qrFull .qrbox{width:min(64vmin,600px)}
 #qrFull p{margin:0;font-size:min(4.2vmin,28px)}
-@media (prefers-reduced-motion:reduce){.ridge{animation:none;stroke-dashoffset:0}.cross{animation:none;opacity:1}.bgprint svg,.logo,.beam{animation:none}}
+@media (prefers-reduced-motion:reduce){.print .wave{display:none}.it-print .in svg{animation:none}.ridge{animation:none;stroke-dashoffset:0}.cross{animation:none;opacity:1}.bgprint svg,.logo,.beam{animation:none}}
 @media (max-height:640px){h1{font-size:48px}.logo{width:120px}}
 a.ghost{text-decoration:none;text-align:center;display:inline-block}
 .ownerbar{width:100%;max-width:440px;margin-bottom:18px;padding:14px;font-size:18px}
@@ -221,9 +228,9 @@ a.ghost{text-decoration:none;text-align:center;display:inline-block}
       <input id="mUrl" type="text" dir="ltr" spellcheck="false" placeholder="http://192.168.1.5:8000/">
       <small id="mWarn"></small>
       <div id="nlBox" style="display:none;margin-top:12px">
-        <label for="mToken">كود نتلفاي (بتلصقه مرة واحدة بس، وبعدها بيتحفظ عندك)</label>
+        <label for="mToken">كود GitHub (بتلصقه مرة واحدة بس، وبعدها بيتحفظ عندك)</label>
         <input id="mToken" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="الصق الكود هنا">
-        <small id="mTokNote">من نتلفاي: صورتك فوق ← User settings ← Applications ← New access token.</small>
+        <small id="mTokNote"><a id="mTokLink" href="https://github.com/settings/tokens/new?scopes=repo&amp;description=basma&amp;default_expires_at=none" target="_blank" rel="noopener" style="color:#f4d58d">دوس هنا</a>، انزل لآخر الصفحة، دوس Generate token، وانسخ الكود.</small>
       </div>
     </div>
     <button class="ghost" id="mExport" type="button" style="padding:15px;font-size:17px">نزّل الصفحة كملف HTML (بتعديلاتك)</button>
@@ -244,7 +251,7 @@ a.ghost{text-decoration:none;text-align:center;display:inline-block}
 <div id="qrFull"><h3 id="qfTitle">بصمة</h3><div class="qrbox" id="qfBox"></div><p>امسح الكود، اكتب اسمك، وشوف بصمتك ✦</p></div>
 <div class="overlay" id="preview"><img id="pvImg" alt=""><p>اضغط على الصورة واستنى شوية، واختار «حفظ الصورة»</p><button class="ghost" id="pvClose">تمام</button></div>
 <div class="toast" id="toast"></div></template>
-<script id="state" type="application/json">{"title":"بصمة","tagline":"ربنا سايب في كل واحد فينا بصمة، ومفيش اتنين زي بعض.\nتعالى نكتشف بصمتك.","verses":[{"t":"أحمدك من أجل أني قد امتزت عجبا. عجيبة هي أعمالك ونفسي تعرف ذلك يقينا.","r":"مزمور ١٣٩ : ١٤"},{"t":"هوذا على كفي نقشتك. أسوارك أمامي دائما.","r":"إشعياء ٤٩ : ١٦"},{"t":"لا تخف لأني فديتك. دعوتك باسمك. أنت لي.","r":"إشعياء ٤٣ : ١"},{"t":"قبلما صورتك في البطن عرفتك، وقبلما خرجت من الرحم قدستك.","r":"إرميا ١ : ٥"},{"t":"لأننا نحن عمله، مخلوقين في المسيح يسوع لأعمال صالحة، قد سبق الله فأعدها لكي نسلك فيها.","r":"أفسس ٢ : ١٠"},{"t":"فليضئ نوركم هكذا قدام الناس، لكي يروا أعمالكم الحسنة ويمجدوا أباكم الذي في السماوات.","r":"متى ٥ : ١٦"},{"t":"بل شعور رؤوسكم أيضا جميعها محصاة. فلا تخافوا! أنتم أفضل من عصافير كثيرة.","r":"لوقا ١٢ : ٧"},{"t":"وأما أنتم فجنس مختار، وكهنوت ملوكي، أمة مقدسة، شعب اقتناء، لكي تخبروا بفضائل الذي دعاكم من الظلمة إلى نوره العجيب.","r":"١ بطرس ٢ : ٩"},{"t":"لا يستهن أحد بحداثتك، بل كن قدوة للمؤمنين في الكلام، في التصرف، في المحبة، في الروح، في الإيمان، في الطهارة.","r":"١ تيموثاوس ٤ : ١٢"},{"t":"أستطيع كل شيء في المسيح الذي يقويني.","r":"فيلبي ٤ : ١٣"},{"t":"لأني عرفت الأفكار التي أنا مفتكر بها عنكم، يقول الرب، أفكار سلام لا شر، لأعطيكم آخرة ورجاء.","r":"إرميا ٢٩ : ١١"},{"t":"ليس أنتم اخترتموني بل أنا اخترتكم، وأقمتكم لتذهبوا وتأتوا بثمر.","r":"يوحنا ١٥ : ١٦"},{"t":"يا رب قد اختبرتني وعرفتني.","r":"مزمور ١٣٩ : ١"},{"t":"أما أمرتك؟ تشدد وتشجع. لا ترهب ولا ترتعب، لأن الرب إلهك معك حيثما تذهب.","r":"يشوع ١ : ٩"}],"layout":[{"id":"chip","type":"chip","x":50,"y":7,"k":1,"o":1},{"id":"print","type":"print","x":50,"y":29,"k":1,"o":1},{"id":"verse","type":"verse","x":50,"y":61,"k":1,"o":1},{"id":"name","type":"name","x":50,"y":87,"k":1,"o":1}],"pageUrl":"http://192.0.2.2:8797/","standalone":true}</script>
+<script id="state" type="application/json">{"title":"بصمة","tagline":"ربنا سايب في كل واحد فينا بصمة، ومفيش اتنين زي بعض.\nتعالى نكتشف بصمتك.","verses":[{"t":"أحمدك من أجل أني قد امتزت عجبا. عجيبة هي أعمالك ونفسي تعرف ذلك يقينا.","r":"مزمور ١٣٩ : ١٤"},{"t":"هوذا على كفي نقشتك. أسوارك أمامي دائما.","r":"إشعياء ٤٩ : ١٦"},{"t":"لا تخف لأني فديتك. دعوتك باسمك. أنت لي.","r":"إشعياء ٤٣ : ١"},{"t":"قبلما صورتك في البطن عرفتك، وقبلما خرجت من الرحم قدستك.","r":"إرميا ١ : ٥"},{"t":"لأننا نحن عمله، مخلوقين في المسيح يسوع لأعمال صالحة، قد سبق الله فأعدها لكي نسلك فيها.","r":"أفسس ٢ : ١٠"},{"t":"فليضئ نوركم هكذا قدام الناس، لكي يروا أعمالكم الحسنة ويمجدوا أباكم الذي في السماوات.","r":"متى ٥ : ١٦"},{"t":"بل شعور رؤوسكم أيضا جميعها محصاة. فلا تخافوا! أنتم أفضل من عصافير كثيرة.","r":"لوقا ١٢ : ٧"},{"t":"وأما أنتم فجنس مختار، وكهنوت ملوكي، أمة مقدسة، شعب اقتناء، لكي تخبروا بفضائل الذي دعاكم من الظلمة إلى نوره العجيب.","r":"١ بطرس ٢ : ٩"},{"t":"لا يستهن أحد بحداثتك، بل كن قدوة للمؤمنين في الكلام، في التصرف، في المحبة، في الروح، في الإيمان، في الطهارة.","r":"١ تيموثاوس ٤ : ١٢"},{"t":"أستطيع كل شيء في المسيح الذي يقويني.","r":"فيلبي ٤ : ١٣"},{"t":"لأني عرفت الأفكار التي أنا مفتكر بها عنكم، يقول الرب، أفكار سلام لا شر، لأعطيكم آخرة ورجاء.","r":"إرميا ٢٩ : ١١"},{"t":"ليس أنتم اخترتموني بل أنا اخترتكم، وأقمتكم لتذهبوا وتأتوا بثمر.","r":"يوحنا ١٥ : ١٦"},{"t":"يا رب قد اختبرتني وعرفتني.","r":"مزمور ١٣٩ : ١"},{"t":"أما أمرتك؟ تشدد وتشجع. لا ترهب ولا ترتعب، لأن الرب إلهك معك حيثما تذهب.","r":"يشوع ١ : ٩"}],"layout":[{"id":"chip","type":"chip","x":50,"y":7,"k":1,"o":1},{"id":"print","type":"print","x":50,"y":29,"k":1,"o":1},{"id":"verse","type":"verse","x":50,"y":61,"k":1,"o":1},{"id":"name","type":"name","x":50,"y":87,"k":1,"o":1}],"pageUrl":"http://192.0.2.2:8799/","standalone":true}</script>
 <script id="app">document.body.insertAdjacentHTML("afterbegin",document.getElementById("shell").innerHTML);
 
 /* ================= helpers ================= */
@@ -264,7 +271,7 @@ function download(blob,name){const a=document.createElement('a');a.href=URL.crea
 const loadImg=src=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
 
 /* ================= fingerprint generator ================= */
-function printSVG(seed,{id='g',w,h,rings=34,steps=150,cross=true}={}){
+function printSVG(seed,{id='g',w,h,rings=34,steps=150,cross=true,wave=false}={}){
   const R=rng(seed), TAU=Math.PI*2;
   const type=Math.floor(R()*3);
   const harm=[];for(let j=2;j<=6;j++)harm.push([j,(0.012+R()*0.03)/Math.sqrt(j-1),R()*TAU]);
@@ -272,7 +279,7 @@ function printSVG(seed,{id='g',w,h,rings=34,steps=150,cross=true}={}){
   const gapK=type===0?1.1:type===2?1.5:0;
   const cx=100, cy=110;
   const angd=(a,b)=>{let d=Math.abs(a-b)%TAU;return d>Math.PI?TAU-d:d};
-  let paths='';
+  let paths='';const ds=[];
   for(let k=4;k<=rings;k++){
     const t=k/rings, base=k*2.75, wob=(R()-.5)*0.012;
     const gw=gapK*(1-t), breaks=[];
@@ -289,17 +296,20 @@ function printSVG(seed,{id='g',w,h,rings=34,steps=150,cross=true}={}){
       const y=cy+sy*(1-t)+base*1.06*warp*Math.sin(th);
       d+=(pen?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);pen=true;
     }
+    if(d)ds.push(d);
     paths+=`<path class="ridge" style="--i:${k-4}" pathLength="1" d="${d}" opacity="${k%2?0.95:0.72}"/>`;
   }
   const kx=cx+sx*0.8, ky=cy+sy*0.8;
   const crossG=cross?`<g class="cross" stroke="#f4d58d" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M${kx} ${ky-7}V${ky+8}M${(kx-6.5).toFixed(1)} ${ky-1.5}H${(kx+6.5).toFixed(1)}"/></g>`:'';
+  const wv=wave?`<linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff3d0" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" values="0 -90;0 235;0 235" keyTimes="0;.68;1" dur="6.6s" repeatCount="indefinite"/></linearGradient>`:'';
+  const waveG=wave?`<g class="wave" fill="none" stroke="url(#${id}w)" stroke-width="2.3" stroke-linecap="round">${ds.map(x=>`<path d="${x}"/>`).join('')}</g>`:'';
   const size=w?` width="${w}" height="${h}"`:'';
   return `<svg class="print" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220"${size}>
-<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ce1c8"/><stop offset="1" stop-color="#f4d58d"/></linearGradient></defs>
-<g fill="none" stroke="url(#${id})" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="round">${paths}</g>${crossG}</svg>`;
+<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="220" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5ce1c8"/><stop offset="1" stop-color="#f4d58d"/></linearGradient>${wv}</defs>
+<g fill="none" stroke="url(#${id})" stroke-width="1.7" stroke-linecap="butt" stroke-linejoin="round">${paths}</g>${waveG}${crossG}</svg>`;
 }
 const svgCache={};
-const printFor=(seed,id)=>{const k=seed+'|'+id;return svgCache[k]||(svgCache[k]=printSVG(seed,{id}))};
+const printFor=(seed,id)=>{const k=seed+'|'+id;return svgCache[k]||(svgCache[k]=printSVG(seed,{id,wave:true}))};
 
 /* ================= QR encoder (offline, no libraries) ================= */
 const QR=(function(){
@@ -687,7 +697,6 @@ async function drawPoster(url){
   const q=await loadImg(URL.createObjectURL(new Blob([QR.svg(url)],{type:'image/svg+xml;charset=utf-8'})));
   if(q)x.drawImage(q,W/2-400,500,800,800);
   x.fillStyle='#e9f7f3';x.font=`700 54px ${SANS}`;x.fillText('امسح الكود، اكتب اسمك، وشوف بصمتك',W/2,1410);
-  x.fillStyle='rgba(143,179,176,.8)';x.direction='ltr';x.font='400 30px ui-monospace,Menlo,monospace';x.fillText(url.length>56?url.slice(0,53)+'…':url,W/2,1540);
   return c;
 }
 /* the page rebuilds its own source from its static parts + state, then publishes it */
@@ -710,12 +719,13 @@ async function mSend(){
   if(!showQR())return;
   if(SRV){let ok=false;
     try{const x=await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cfg)});if(!x.ok)throw 0;applyCfg(cfg);ok=true}catch(_){toast('معرفتش أحفظ. اتأكد إن basma.py شغال');return}
-    let host='';try{host=new URL($('#mUrl').value.trim()).hostname.toLowerCase()}catch(_){}
-    if(!/\.netlify\.app$/.test(host)){toast('اتحفظ ✓ والـQR جاهز');return}
+    let host='',path='';try{const u=new URL($('#mUrl').value.trim());host=u.hostname.toLowerCase();path=u.pathname}catch(_){}
+    if(!/\.github\.io$/.test(host)){toast('اتحفظ ✓ والـQR جاهز');return}
+    const owner=host.split('.')[0],repo=(path.split('/')[1]||'')||host;
     toast('بنحدّث الموقع أونلاين…');
-    try{const r=await fetch('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:host,token:$('#mToken').value.trim(),html:buildHtml(Object.assign({},cfg,{standalone:true}))})});
+    try{const r=await fetch('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({owner,repo,token:$('#mToken').value.trim(),html:buildHtml(Object.assign({},cfg,{standalone:true}))})});
       const j=await r.json().catch(()=>({}));
-      if(j.ok){$('#mToken').value='';$('#mToken').placeholder='محفوظ ✓ (سيبها فاضية)';toast('الموقع اتحدّث أونلاين ✓ نفس الـQR')}
+      if(j.ok){$('#mToken').value='';$('#mToken').placeholder='محفوظ ✓ (سيبها فاضية)';toast('الموقع اتحدّث أونلاين ✓ هيظهر عند الناس بعد دقيقة، ونفس الـQR')}
       else toast(j.error||'معرفتش أحدّث الموقع')}
     catch(_){toast('معرفتش أحدّث الموقع. اتأكد إن فيه نت')}
     return}
@@ -745,8 +755,8 @@ function initMaster(){
     const it=await fileToItem(f);if(!it){toast('الصورة دي مش بتفتح');return}
     M.layout.push(it);M.sel=M.layout.length-1;M.free=true;renderStage();toast('اسحب الصورة مكان ما تحب')};
   $('#mSend').onclick=mSend;
-  if(SRV){$('.note').textContent='الصق رابط موقعك على نتلفاي (xxxx.netlify.app) والكود، ودوس «حفظ». بعد كده كل ما تعدّل وتدوس «حفظ» الموقع بيتحدّث لوحده والـQR بيفضل زي ما هو.';    $('#nlBox').style.display='block';$('#mExport').style.display='none';
-    fetch('/api/netlify',{cache:'no-store'}).then(x=>x.json()).then(j=>{if(j&&j.hasToken)$('#mToken').placeholder='محفوظ ✓ (سيبها فاضية)'}).catch(()=>{});
+  if(SRV){$('.note').textContent='رابط موقعك على GitHub موجود تحت. كل ما تعدّل وتدوس «حفظ» الموقع بيتحدّث لوحده (بعد ما تلصق كود GitHub مرة واحدة)، والـQR بيفضل زي ما هو.';    $('#nlBox').style.display='block';$('#mExport').style.display='none';
+    fetch('/api/github',{cache:'no-store'}).then(x=>x.json()).then(j=>{if(j&&j.hasToken)$('#mToken').placeholder='محفوظ ✓ (سيبها فاضية)'}).catch(()=>{});
     fetch('/api/lan',{cache:'no-store'}).then(x=>x.json()).then(j=>{if(j&&j.ip&&!$('#mUrl').dataset.edited&&!$('#mUrl').value.trim()){$('#mUrl').value='http://'+j.ip+':'+j.port+'/';checkUrl()}}).catch(()=>{})}
   $('#mExport').onclick=async()=>{const html=buildHtml(Object.assign(readEditor(),{standalone:true}));
     if(SRV){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();toast('اتحفظ index.html ✓ ارفعه على Netlify');return}
