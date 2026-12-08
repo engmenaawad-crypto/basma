@@ -40,7 +40,7 @@ h1{margin:14px 0 4px;font-size:64px;line-height:1.15;font-weight:800;word-break:
 form{width:100%;display:flex;flex-direction:column;gap:12px}
 label{font-size:15px;color:var(--gold);text-align:start;width:100%}
 form label{text-align:center}
-input[type=text],input:not([type]),textarea{width:100%;padding:16px 18px;font-size:22px;font-family:inherit;text-align:center;color:var(--ink);
+input[type=text],input[type=password],input:not([type]),textarea{width:100%;padding:16px 18px;font-size:22px;font-family:inherit;text-align:center;color:var(--ink);
   background:rgba(255,255,255,.06);border:1px solid rgba(92,225,200,.35);border-radius:18px;outline:none;transition:.25s}
 input::placeholder,textarea::placeholder{color:rgba(233,247,243,.35)}
 input:focus,textarea:focus{border-color:var(--mint);box-shadow:0 0 0 4px rgba(92,225,200,.15),0 0 28px rgba(92,225,200,.2)}
@@ -109,7 +109,7 @@ button:active{transform:scale(.97)}
 #s-master h2{margin:0;font-size:30px;color:var(--gold)}
 .sub{margin:-6px 0 4px;color:var(--muted);font-size:14px}
 .panel{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-.panel input[type=text],.panel input:not([type]),.panel textarea{font-size:16px;text-align:start;padding:12px 14px;border-radius:14px}
+.panel input[type=text],.panel input[type=password],.panel input:not([type]),.panel textarea{font-size:16px;text-align:start;padding:12px 14px;border-radius:14px}
 .panel textarea{min-height:84px;resize:vertical;line-height:1.7}
 #mVerses{min-height:200px}
 .panel small{color:var(--muted);font-size:13px;line-height:1.6}
@@ -220,6 +220,11 @@ a.ghost{text-decoration:none;text-align:center;display:inline-block}
       <label for="mUrl">رابط الصفحة (انسخه من زرار المشاركة والصقه هنا)</label>
       <input id="mUrl" type="text" dir="ltr" spellcheck="false" placeholder="http://192.168.1.5:8000/">
       <small id="mWarn"></small>
+      <div id="nlBox" style="display:none;margin-top:12px">
+        <label for="mToken">كود نتلفاي (بتلصقه مرة واحدة بس، وبعدها بيتحفظ عندك)</label>
+        <input id="mToken" type="password" dir="ltr" spellcheck="false" autocomplete="off" placeholder="الصق الكود هنا">
+        <small id="mTokNote">من نتلفاي: صورتك فوق ← User settings ← Applications ← New access token.</small>
+      </div>
     </div>
     <button class="ghost" id="mExport" type="button" style="padding:15px;font-size:17px">نزّل الصفحة كملف HTML (بتعديلاتك)</button>
     <button class="main-btn" id="mSend" type="button">حفظ ← اعمل QR</button>
@@ -239,7 +244,7 @@ a.ghost{text-decoration:none;text-align:center;display:inline-block}
 <div id="qrFull"><h3 id="qfTitle">بصمة</h3><div class="qrbox" id="qfBox"></div><p>امسح الكود، اكتب اسمك، وشوف بصمتك ✦</p></div>
 <div class="overlay" id="preview"><img id="pvImg" alt=""><p>اضغط على الصورة واستنى شوية، واختار «حفظ الصورة»</p><button class="ghost" id="pvClose">تمام</button></div>
 <div class="toast" id="toast"></div></template>
-<script id="state" type="application/json">{"title":"بصمة","tagline":"ربنا سايب في كل واحد فينا بصمة، ومفيش اتنين زي بعض.\nتعالى نكتشف بصمتك.","verses":[{"t":"أحمدك من أجل أني قد امتزت عجبا. عجيبة هي أعمالك ونفسي تعرف ذلك يقينا.","r":"مزمور ١٣٩ : ١٤"},{"t":"هوذا على كفي نقشتك. أسوارك أمامي دائما.","r":"إشعياء ٤٩ : ١٦"},{"t":"لا تخف لأني فديتك. دعوتك باسمك. أنت لي.","r":"إشعياء ٤٣ : ١"},{"t":"قبلما صورتك في البطن عرفتك، وقبلما خرجت من الرحم قدستك.","r":"إرميا ١ : ٥"},{"t":"لأننا نحن عمله، مخلوقين في المسيح يسوع لأعمال صالحة، قد سبق الله فأعدها لكي نسلك فيها.","r":"أفسس ٢ : ١٠"},{"t":"فليضئ نوركم هكذا قدام الناس، لكي يروا أعمالكم الحسنة ويمجدوا أباكم الذي في السماوات.","r":"متى ٥ : ١٦"},{"t":"بل شعور رؤوسكم أيضا جميعها محصاة. فلا تخافوا! أنتم أفضل من عصافير كثيرة.","r":"لوقا ١٢ : ٧"},{"t":"وأما أنتم فجنس مختار، وكهنوت ملوكي، أمة مقدسة، شعب اقتناء، لكي تخبروا بفضائل الذي دعاكم من الظلمة إلى نوره العجيب.","r":"١ بطرس ٢ : ٩"},{"t":"لا يستهن أحد بحداثتك، بل كن قدوة للمؤمنين في الكلام، في التصرف، في المحبة، في الروح، في الإيمان، في الطهارة.","r":"١ تيموثاوس ٤ : ١٢"},{"t":"أستطيع كل شيء في المسيح الذي يقويني.","r":"فيلبي ٤ : ١٣"},{"t":"لأني عرفت الأفكار التي أنا مفتكر بها عنكم، يقول الرب، أفكار سلام لا شر، لأعطيكم آخرة ورجاء.","r":"إرميا ٢٩ : ١١"},{"t":"ليس أنتم اخترتموني بل أنا اخترتكم، وأقمتكم لتذهبوا وتأتوا بثمر.","r":"يوحنا ١٥ : ١٦"},{"t":"يا رب قد اختبرتني وعرفتني.","r":"مزمور ١٣٩ : ١"},{"t":"أما أمرتك؟ تشدد وتشجع. لا ترهب ولا ترتعب، لأن الرب إلهك معك حيثما تذهب.","r":"يشوع ١ : ٩"}],"layout":[{"id":"chip","type":"chip","x":50,"y":7,"k":1,"o":1},{"id":"print","type":"print","x":50,"y":29.8,"k":1,"o":1},{"id":"verse","type":"verse","x":50,"y":61,"k":1,"o":1},{"id":"name","type":"name","x":50,"y":87,"k":1,"o":1}],"pageUrl":"http://192.168.137.189:8000/","standalone":true}</script>
+<script id="state" type="application/json">{"title":"بصمة","tagline":"ربنا سايب في كل واحد فينا بصمة، ومفيش اتنين زي بعض.\nتعالى نكتشف بصمتك.","verses":[{"t":"أحمدك من أجل أني قد امتزت عجبا. عجيبة هي أعمالك ونفسي تعرف ذلك يقينا.","r":"مزمور ١٣٩ : ١٤"},{"t":"هوذا على كفي نقشتك. أسوارك أمامي دائما.","r":"إشعياء ٤٩ : ١٦"},{"t":"لا تخف لأني فديتك. دعوتك باسمك. أنت لي.","r":"إشعياء ٤٣ : ١"},{"t":"قبلما صورتك في البطن عرفتك، وقبلما خرجت من الرحم قدستك.","r":"إرميا ١ : ٥"},{"t":"لأننا نحن عمله، مخلوقين في المسيح يسوع لأعمال صالحة، قد سبق الله فأعدها لكي نسلك فيها.","r":"أفسس ٢ : ١٠"},{"t":"فليضئ نوركم هكذا قدام الناس، لكي يروا أعمالكم الحسنة ويمجدوا أباكم الذي في السماوات.","r":"متى ٥ : ١٦"},{"t":"بل شعور رؤوسكم أيضا جميعها محصاة. فلا تخافوا! أنتم أفضل من عصافير كثيرة.","r":"لوقا ١٢ : ٧"},{"t":"وأما أنتم فجنس مختار، وكهنوت ملوكي، أمة مقدسة، شعب اقتناء، لكي تخبروا بفضائل الذي دعاكم من الظلمة إلى نوره العجيب.","r":"١ بطرس ٢ : ٩"},{"t":"لا يستهن أحد بحداثتك، بل كن قدوة للمؤمنين في الكلام، في التصرف، في المحبة، في الروح، في الإيمان، في الطهارة.","r":"١ تيموثاوس ٤ : ١٢"},{"t":"أستطيع كل شيء في المسيح الذي يقويني.","r":"فيلبي ٤ : ١٣"},{"t":"لأني عرفت الأفكار التي أنا مفتكر بها عنكم، يقول الرب، أفكار سلام لا شر، لأعطيكم آخرة ورجاء.","r":"إرميا ٢٩ : ١١"},{"t":"ليس أنتم اخترتموني بل أنا اخترتكم، وأقمتكم لتذهبوا وتأتوا بثمر.","r":"يوحنا ١٥ : ١٦"},{"t":"يا رب قد اختبرتني وعرفتني.","r":"مزمور ١٣٩ : ١"},{"t":"أما أمرتك؟ تشدد وتشجع. لا ترهب ولا ترتعب، لأن الرب إلهك معك حيثما تذهب.","r":"يشوع ١ : ٩"}],"layout":[{"id":"chip","type":"chip","x":50,"y":7,"k":1,"o":1},{"id":"print","type":"print","x":50,"y":29,"k":1,"o":1},{"id":"verse","type":"verse","x":50,"y":61,"k":1,"o":1},{"id":"name","type":"name","x":50,"y":87,"k":1,"o":1}],"pageUrl":"http://192.0.2.2:8797/","standalone":true}</script>
 <script id="app">document.body.insertAdjacentHTML("afterbegin",document.getElementById("shell").innerHTML);
 
 /* ================= helpers ================= */
@@ -659,9 +664,14 @@ function checkUrl(){
 async function cap(name){try{return window.claude&&window.claude.use?await window.claude.use(name):null}catch(_){return null}}
 function showPreview(blob){$('#pvImg').src=URL.createObjectURL(blob);$('#preview').classList.add('on')}
 async function deliver(blob,name){
-  if(SRV&&!/iP(hone|ad|od)/.test(navigator.userAgent)){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('اتحفظت ✓');return}
+  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const dl=await cap('downloads');
   if(dl){try{await dl.save({filename:name,data:blob});toast('اتحفظت ✓');return}catch(e){if(e&&e.code==='declined')return}}
+  if(!ios){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('اتحفظت ✓');return}catch(_){}}
+  /* آيفون: ورقة المشاركة فيها «حفظ الصورة» بضغطة واحدة، وبتنزل في الاستوديو */
+  try{const f=new File([blob],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}
+  catch(e){if(e&&e.name==='AbortError')return}
   showPreview(blob);
 }
 async function drawPoster(url){
@@ -694,11 +704,21 @@ function showQR(){
   catch(_){toast('الرابط طويل أوي');return false}
 }
 async function mSend(){
-  if(SRV){try{const j=await (await fetch('/api/lan',{cache:'no-store'})).json();if(j&&j.ip&&!$('#mUrl').dataset.edited)$('#mUrl').value='http://'+j.ip+':'+j.port+'/'}catch(_){}}
+  if(SRV){try{const j=await (await fetch('/api/lan',{cache:'no-store'})).json();if(j&&j.ip&&!$('#mUrl').dataset.edited&&!$('#mUrl').value.trim())$('#mUrl').value='http://'+j.ip+':'+j.port+'/'}catch(_){}}
   const cfg=readEditor();
   if(!checkUrl()){toast('الصق رابط الصفحة الأول');$('#mUrl').focus();return}
   if(!showQR())return;
-  if(SRV){try{const x=await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cfg)});if(!x.ok)throw 0;applyCfg(cfg);toast('اتحفظ ✓ والـQR جاهز')}catch(_){toast('معرفتش أحفظ. اتأكد إن basma.py شغال')}return}
+  if(SRV){let ok=false;
+    try{const x=await fetch('/api/config',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cfg)});if(!x.ok)throw 0;applyCfg(cfg);ok=true}catch(_){toast('معرفتش أحفظ. اتأكد إن basma.py شغال');return}
+    let host='';try{host=new URL($('#mUrl').value.trim()).hostname.toLowerCase()}catch(_){}
+    if(!/\.netlify\.app$/.test(host)){toast('اتحفظ ✓ والـQR جاهز');return}
+    toast('بنحدّث الموقع أونلاين…');
+    try{const r=await fetch('/api/publish',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({site:host,token:$('#mToken').value.trim(),html:buildHtml(Object.assign({},cfg,{standalone:true}))})});
+      const j=await r.json().catch(()=>({}));
+      if(j.ok){$('#mToken').value='';$('#mToken').placeholder='محفوظ ✓ (سيبها فاضية)';toast('الموقع اتحدّث أونلاين ✓ نفس الـQR')}
+      else toast(j.error||'معرفتش أحدّث الموقع')}
+    catch(_){toast('معرفتش أحدّث الموقع. اتأكد إن فيه نت')}
+    return}
   const a=await cap('artifact');
   if(!a){toast('الـQR جاهز، بس حفظ التصميم مش متاح هنا. افتح الصفحة من حسابك في Claude');return}
   const html=buildHtml(cfg);
@@ -725,8 +745,9 @@ function initMaster(){
     const it=await fileToItem(f);if(!it){toast('الصورة دي مش بتفتح');return}
     M.layout.push(it);M.sel=M.layout.length-1;M.free=true;renderStage();toast('اسحب الصورة مكان ما تحب')};
   $('#mSend').onclick=mSend;
-  if(SRV){$('.note').textContent='أونلاين: اضغط "نزّل الموقع"، ارفع index.html على Netlify، الصق الرابط في الخانة وبعدها اعمل QR. من غير نت: الموبايلات تتوصل بواي فاي الجهاز ده.';$('#mExport').textContent='نزّل الموقع (index.html) عشان ترفعه أونلاين';
-    fetch('/api/lan',{cache:'no-store'}).then(x=>x.json()).then(j=>{if(j&&j.ip&&!$('#mUrl').dataset.edited){$('#mUrl').value='http://'+j.ip+':'+j.port+'/';checkUrl()}}).catch(()=>{})}
+  if(SRV){$('.note').textContent='الصق رابط موقعك على نتلفاي (xxxx.netlify.app) والكود، ودوس «حفظ». بعد كده كل ما تعدّل وتدوس «حفظ» الموقع بيتحدّث لوحده والـQR بيفضل زي ما هو.';    $('#nlBox').style.display='block';$('#mExport').style.display='none';
+    fetch('/api/netlify',{cache:'no-store'}).then(x=>x.json()).then(j=>{if(j&&j.hasToken)$('#mToken').placeholder='محفوظ ✓ (سيبها فاضية)'}).catch(()=>{});
+    fetch('/api/lan',{cache:'no-store'}).then(x=>x.json()).then(j=>{if(j&&j.ip&&!$('#mUrl').dataset.edited&&!$('#mUrl').value.trim()){$('#mUrl').value='http://'+j.ip+':'+j.port+'/';checkUrl()}}).catch(()=>{})}
   $('#mExport').onclick=async()=>{const html=buildHtml(Object.assign(readEditor(),{standalone:true}));
     if(SRV){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();toast('اتحفظ index.html ✓ ارفعه على Netlify');return}
     const dl=await cap('downloads');
